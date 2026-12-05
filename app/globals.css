@@ -235,7 +235,7 @@ body {
 }
 
 .fields {
-  flex: 1 0 auto;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -326,7 +326,6 @@ body {
 ========================================= */
 
 .submit-error {
-  flex-shrink: 0;
   margin-top: clamp(8px, 1.2vh, 14px);
   color: #f87171;
   font-size: clamp(11px, 0.9vw, 13px);
@@ -334,7 +333,6 @@ body {
 }
 
 .progress-meta {
-  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -352,7 +350,6 @@ body {
 }
 
 .progress-track {
-  flex-shrink: 0;
   width: 100%;
   height: clamp(10px, 1.2vw, 17px);
 
@@ -424,7 +421,6 @@ body {
 ========================================= */
 
 .form-actions {
-  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -520,6 +516,7 @@ body {
   .details-card {
     width: 100%;
     padding: 22px 20px;
+    overflow-y: auto;
   }
 
   .section-heading {
@@ -1260,78 +1257,6 @@ body {
 /* =========================================
    WAITING POPUP (WHILE SUBMITTING)
 ========================================= */
-
-@media (max-height: 780px) {
-  .registration-page {
-    padding: clamp(10px, 1.5vh, 20px) 20px;
-  }
-
-  .brand-logo {
-    width: clamp(95px, 10vw, 145px);
-    margin-bottom: clamp(10px, 1.5vh, 20px);
-  }
-
-  .details-card {
-    padding: clamp(14px, 2vh, 24px) clamp(24px, 10%, 110px);
-  }
-
-  .section-heading {
-    width: clamp(140px, 16vw, 210px);
-    margin-bottom: clamp(10px, 1.6vh, 20px);
-  }
-
-  .section-title {
-    margin-bottom: clamp(10px, 1.6vh, 20px);
-    font-size: clamp(18px, 2.3vw, 32px);
-  }
-
-  .fields {
-    gap: clamp(6px, 1.1vh, 14px);
-  }
-
-  .conditional-fields {
-    margin-top: calc(-1 * clamp(6px, 1.1vh, 14px));
-  }
-
-  .conditional-fields.is-open {
-    margin-top: 0;
-  }
-
-  .conditional-fields-inner {
-    gap: clamp(6px, 1.1vh, 14px);
-  }
-
-  .field {
-    gap: 4px;
-    font-size: clamp(10px, 0.9vw, 13px);
-  }
-
-  .field input,
-  .field select {
-    height: clamp(28px, 4.2vh, 38px);
-  }
-
-  .field textarea {
-    min-height: clamp(42px, 6.5vh, 66px);
-  }
-
-  .progress-meta {
-    margin-top: clamp(8px, 1.2vh, 14px);
-    margin-bottom: 6px;
-  }
-
-  .progress-track {
-    height: clamp(8px, 1.3vh, 14px);
-  }
-
-  .form-actions {
-    margin-top: clamp(10px, 1.5vh, 18px);
-  }
-
-  .action-button {
-    height: clamp(30px, 4.5vh, 38px);
-  }
-}
 
 .waiting-overlay {
   position: fixed;
