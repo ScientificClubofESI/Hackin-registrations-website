@@ -1,4 +1,6 @@
+import Agenda from "@/components/agenda/page";
 
+<<<<<<< HEAD
 import RegistrationForm from "@/components/registration-form/page";
 import SuccessPopup from "@/components/success-popup/page";
 import Footer from "@/components/footer/page";
@@ -13,4 +15,12 @@ export default function Home() {
     <Footer/>
   </>
   ;
+=======
+export default function Home() {
+  return (
+    <div style={{ background: "#02153B", flex: 1 }}>
+      <Agenda />
+    </div>
+  );
+>>>>>>> 1565fd34777c9ff060887541873ecab55711d340
 }
