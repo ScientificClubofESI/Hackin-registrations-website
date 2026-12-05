@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Outfit } from "next/font/google";
 
 import ellipse from "./assets/Ellipse 7.png";
+import HeroLogo3D from "./HeroLogo3D";
 import styles from "./Hero.module.css";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"] });
@@ -39,7 +40,7 @@ export default function Hero() {
     <section id="home" className={`${styles.hero} ${outfit.className} `}>
       <Image src={ellipse} alt="" className={styles.ellipse} aria-hidden="true" />
 
-      <div className={`relative z-[1] max-w-[640px] ml-4 lg:ml-10 ${styles.heroStagger}`}>
+      <div className={`${styles.content} relative z-[1] max-w-[640px] ml-4 lg:ml-10 ${styles.heroStagger}`}>
 
         <h1 className={styles.title}>
           <span>
@@ -73,8 +74,7 @@ export default function Hero() {
       </div>
 
       <div className={styles.visual}>
-      
-        <Image src={"/LOGO 3D.svg"} width={280}  height={280}alt="HackIN 3D logo" priority className="w-[clamp(280px,38vw,560px)] h-auto hidden  md:flex" />
+        <HeroLogo3D />
       </div>
     </section>
   );

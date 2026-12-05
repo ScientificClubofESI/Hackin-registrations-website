@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import logo from "./assets/Group.svg";
+import NavbarLogo from "./NavbarLogo";
 import styles from "./Navbar.module.css";
 import { Inter } from "next/font/google";
 
@@ -28,7 +27,7 @@ export default function Navbar() {
   return (
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
       <a href="#home" className={styles.logo} aria-label="HackIN home">
-        <Image src={logo} alt="HackIN" priority />
+        <NavbarLogo />
       </a>
 
       <nav

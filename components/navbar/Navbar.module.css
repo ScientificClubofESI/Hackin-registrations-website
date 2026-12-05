@@ -25,9 +25,142 @@
   align-items: center;
 }
 
-.logo img {
+.logoSvg {
   height: 46px;
   width: auto;
+  display: block;
+}
+
+.emblemPath {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  stroke-opacity: 1;
+  animation: navEmblemStrokeDraw 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.emblemLeft {
+  animation-delay: 0s;
+}
+
+.emblemDiag {
+  animation-delay: 0.1s;
+}
+
+.emblemTopBlock {
+  animation-delay: 0.2s;
+}
+
+.emblemPillar {
+  animation-delay: 0.28s;
+}
+
+.wordmarkGroup {
+  animation: navWordmarkFadeOut 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.wordmarkRevealRect {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: navWordmarkMaskSweep 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes navEmblemStrokeDraw {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+    fill-opacity: 0;
+    opacity: 1;
+  }
+  5% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 1;
+    fill-opacity: 0;
+    opacity: 1;
+  }
+  30% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    fill-opacity: 0;
+    opacity: 1;
+  }
+  42% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+    fill-opacity: 1;
+    opacity: 1;
+  }
+  84% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+    fill-opacity: 1;
+    opacity: 1;
+  }
+  94% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+    fill-opacity: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+    fill-opacity: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes navWordmarkMaskSweep {
+  0%,
+  22% {
+    transform: scaleX(0);
+  }
+  48%,
+  86% {
+    transform: scaleX(1);
+  }
+  95%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes navWordmarkFadeOut {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  26%,
+  84% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblemPath,
+  .wordmarkGroup,
+  .wordmarkRevealRect {
+    animation: none;
+  }
+
+  .emblemPath {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+    fill-opacity: 1;
+  }
+
+  .wordmarkGroup {
+    opacity: 1;
+  }
+
+  .wordmarkRevealRect {
+    transform: scaleX(1);
+  }
 }
 
 /* Links */
