@@ -1,7 +1,6 @@
 "use client";
 
 import {useState} from "react";
-import "./style.css";
 
 const days =[
 
@@ -62,20 +61,57 @@ function followMouse(e){
   e.currentTarget.style.setProperty("--y", `${(e.clientY - box.top) / scale}px`);
 }
 
-function DayCard({ day, isMain }) {
+// Order of the 3 cards on wide screens (DAY 1 sits in the middle)
+const ORDER = ["md:order-2", "md:order-1", "md:order-3"];
+
+function DayCard({ day, isMain, order }) {
   return (
-    <div className={`agenda-slide ${isMain ? "is-main" : ""}`}>
-      <article className="agenda-card" onPointerMove={followMouse}>
-        <div className="agenda-inner">
-          <div className="agenda-light" />
-          <div className="agenda-content">
-            <h3 className="agenda-day">{day.name}</h3>
-            <p className="agenda-date">{day.date}</p>
-            <ul className="agenda-list">
+    <div
+      className={`flex flex-[0_0_100%] justify-center px-4.75 @container md:min-w-0 md:px-0 md:@container-normal ${order} ${
+        isMain ? "md:flex-[490_1_0%]" : "md:flex-[360_1_0%]"
+      }`}
+    >
+      <article
+        onPointerMove={followMouse}
+        className={`group flex w-full max-w-100.5 rounded-[20px] bg-[linear-gradient(#0e9ea1,#0c56f6)] p-px text-[length:clamp(10px,min(3.5cqw,14px,calc((100svh_-_160px)/38)),14px)] md:max-w-none md:cursor-default md:select-none md:[transition:transform_0.2s_ease] md:hover:[transform:scale(1.03)] ${
+          isMain
+            ? "md:min-h-[calc(540*100cqw/1242)] md:p-1 md:text-[length:max(10px,calc(16*100cqw/1242))]"
+            : "md:min-h-[calc(442*100cqw/1242)] md:p-0.5 md:text-[length:max(9px,calc(12*100cqw/1242))]"
+        }`}
+      >
+        <div
+          className={`relative flex flex-1 flex-col overflow-hidden rounded-[19px] bg-[#02153b] ${
+            isMain ? "md:rounded-2xl" : "md:rounded-[18px]"
+          }`}
+        >
+          {/* light that follows the mouse */}
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_15em_at_var(--x,50%)_var(--y,100%),rgb(22_74_120/0.65),rgb(17_62_103/0.25)_55%,transparent)] [transition:opacity_0.2s] md:opacity-0 md:group-hover:opacity-100" />
+
+          <div className="relative flex flex-1 flex-col px-[1.5em] py-[2.2em] md:px-[2.2em] md:py-[1.8em]">
+            <h3
+              className={`mx-auto w-fit bg-[linear-gradient(to_right,#0e9ea1_40%,#0c56f6)] bg-clip-text text-[2em] font-bold leading-[1.25] text-transparent [transition:color_0.2s] md:group-has-[article:hover]/track:text-white md:group-hover:text-transparent! ${
+                isMain ? "" : "md:text-[1.67em] md:text-white"
+              }`}
+            >
+              {day.name}
+            </h3>
+            <p
+              className={`mb-[1.8em] text-center text-[1.1em] text-[#8fe8f5] ${
+                isMain ? "md:mb-[3.4em] md:text-[0.9em]" : "md:text-[1em]"
+              }`}
+            >
+              {day.date}
+            </p>
+            <ul className="flex flex-1 flex-col justify-between md:flex-[0_1_0%]">
               {day.events.map(([time, label], i) => (
-                <li key={i}>
-                  <span className="agenda-time">{time}</span>
-                  <span className="agenda-label">{label}</span>
+                <li
+                  key={i}
+                  className={`flex items-start justify-between gap-[1em] py-[0.75em] leading-normal ${
+                    isMain ? "" : "md:py-[0.6em]"
+                  }`}
+                >
+                  <span className="whitespace-nowrap">{time}</span>
+                  <span className="text-right text-[#9a9fab]">{label}</span>
                 </li>
               ))}
             </ul>
@@ -116,21 +152,19 @@ export default function Agenda() {
   }
 
   return (
-    <section id="agenda" className="agenda">
-      <link
-        rel="stylesheet"
-        href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap"
-        precedence="default"
-      />
-
-      <div className="agenda-frame">
-        <h2 className="agenda-title">
-          <span className="agenda-events">Event’s </span>
-          <span className="agenda-accent">Agenda</span>
+    <section
+      id="agenda"
+      className="w-full bg-[#02153b]  mb-40 py-6 font-[family-name:Satoshi,sans-serif] text-white md:px-4 md:py-8"
+    >
+      <div className="mx-auto md:max-w-[clamp(944px,calc((100svh_-_150px)*2.3),1242px)] md:@container">
+        <h2 className="mx-auto mb-4 max-w-110 px-4.75 text-[32px] font-bold md:mb-6 md:max-w-none md:px-0">
+          <span className="hidden md:inline capitalize"> event’s </span>
+          <span className="md:lowercase md:text-[#22f5ff]">Agenda</span>
         </h2>
 
+        {/* slider on phone and tablet, 3 columns from md up */}
         <div
-          className="agenda-window"
+          className="cursor-grab touch-pan-y select-none overflow-hidden outline-none md:cursor-auto md:select-auto md:overflow-visible"
           tabIndex={0}
           aria-label="Event days"
           onKeyDown={pressKey}
@@ -140,24 +174,37 @@ export default function Agenda() {
           onPointerCancel={endDrag}
         >
           <div
-            className={`agenda-track ${startX === null ? "" : "is-dragging"}`}
+            className={`group/track flex translate-x-(--slide) md:items-center md:justify-center md:gap-4 md:translate-x-0 ${
+              startX === null
+                ? "[transition:transform_0.5s_ease-out]"
+                : "cursor-grabbing transition-none"
+            }`}
             style={{ "--slide": `calc(${-active * 100}% + ${drag}px)` }}
           >
             {days.map((day, index) => (
-              <DayCard key={day.name} day={day} isMain={index === 0} />
+              <DayCard
+                key={day.name}
+                day={day}
+                isMain={index === 0}
+                order={ORDER[index]}
+              />
             ))}
           </div>
         </div>
 
-        <div className="agenda-dots">
+        <div className="mt-4 flex justify-center gap-2 md:hidden">
           {days.map((day, index) => (
             <button
               key={day.name}
               type="button"
               aria-label={day.name}
               aria-current={index === active}
-              className={index <= active ? "is-filled" : ""}
               onClick={() => goTo(index)}
+              className={`size-3 cursor-pointer rounded-full border ${
+                index <= active
+                  ? "border-transparent bg-[#0e9ea1]"
+                  : "border-[#56657f]"
+              }`}
             />
           ))}
         </div>

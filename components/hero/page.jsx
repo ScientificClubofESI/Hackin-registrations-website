@@ -39,7 +39,11 @@ export default function Hero() {
     <section id="home" className={`${styles.hero} ${outfit.className} `}>
       <Image src={ellipse} alt="" className={styles.ellipse} aria-hidden="true" />
 
+<<<<<<< HEAD
       <div className={`relative z-[1] max-w-[640px] ml-4 lg:ml-20 ${styles.heroStagger}`}>
+=======
+      <div className="relative z-[1] max-w-[640px] ml-4 lg:ml-10">
+>>>>>>> 6f52d77e0c63b80255f6e845b69bde287eb38733
         <p className="text-[#6E9AFF]">CSE PRESENTS</p>
 
         <h1 className={styles.title}>
