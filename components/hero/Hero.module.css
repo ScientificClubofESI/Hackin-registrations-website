@@ -10,13 +10,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-<<<<<<< HEAD
-  min-height: clamp(560px, 78vh, 740px);
-  padding: 116px 0px 40px 40px; /* top clears fixed navbar */
-=======
-  min-height: 100vh;
-  padding: 0px 0px 60px 40px; /* top = navbar height */
->>>>>>> 6f52d77e0c63b80255f6e845b69bde287eb38733
+  min-height: clamp(520px, 72vh, 680px);
+  padding: 32px 0px 40px 40px;
   background: var(--bg);
   color: #fff;
 }
