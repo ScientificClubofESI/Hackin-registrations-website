@@ -20,6 +20,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata = {
   title: "Hackin Registration Platform - CSE",
   description: "CSE Hackin Registration Platform",
+  icons: {
+    icon: "/LOGO%203D.svg",
+    shortcut: "/LOGO%203D.svg",
+    apple: "/LOGO%203D.svg",
+  },
 };
 
 export default function RootLayout({ children }) {

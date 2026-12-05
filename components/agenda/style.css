@@ -1,7 +1,7 @@
 /* Section */
 .agenda {
   width: 100%;
-  padding: 24px 0;
+  padding: 12px 0 64px;
   background: #02153b;
   color: #fff;
   font-family: Satoshi, sans-serif;
@@ -162,7 +162,7 @@
 /* Wide screens: the 3 cards shrink together */
 @media (min-width: 768px) {
   .agenda {
-    padding: 32px 16px;
+    padding: 16px 16px 96px;
   }
 
   .agenda-frame {

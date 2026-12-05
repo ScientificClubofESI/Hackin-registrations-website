@@ -10,8 +10,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 100vh;
-  padding: 105.6px 0px 100px 40px; /* top = navbar height */
+  min-height: clamp(560px, 78vh, 740px);
+  padding: 116px 0px 40px 40px; /* top clears fixed navbar */
   background: var(--bg);
   color: #fff;
 }
@@ -26,6 +26,7 @@
   height: auto;
   pointer-events: none;
   user-select: none;
+  animation: heroGlowPulse 7s ease-in-out infinite alternate;
 }
 
 .content {
@@ -33,6 +34,30 @@
   z-index: 1;
 
   max-width: 640px;
+}
+
+.heroStagger > * {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heroStagger > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.heroStagger > *:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.heroStagger > *:nth-child(3) {
+  animation-delay: 0.23s;
+}
+
+.heroStagger > *:nth-child(4) {
+  animation-delay: 0.32s;
+}
+
+.heroStagger > *:nth-child(5) {
+  animation-delay: 0.41s;
 }
 
 .eyebrow {
@@ -116,6 +141,60 @@
   flex-shrink: 0;
   display: flex;
   justify-content: center;
+  animation:
+    heroLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
+    heroFloat 5.5s ease-in-out 0.95s infinite;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes heroGlowPulse {
+  0% {
+    opacity: 0.8;
+    transform: translateY(-50%) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ellipse,
+  .heroStagger > *,
+  .visual {
+    animation: none;
+  }
 }
 
 .logo {
