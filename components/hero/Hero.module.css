@@ -9,9 +9,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 20px;
   min-height: 100vh;
-  padding: 105.6px 80px 40px; /* top = navbar height */
+  padding: 105.6px 0px 100px 40px; /* top = navbar height */
   background: var(--bg);
   color: #fff;
 }
@@ -31,6 +31,7 @@
 .content {
   position: relative;
   z-index: 1;
+
   max-width: 640px;
 }
 
@@ -125,7 +126,7 @@
 /* Tablet */
 @media (max-width: 1024px) {
   .hero {
-    padding: 105.6px 40px 40px;
+    padding: 140.6px 40px 40px;
   }
   .title {
     font-size: 48px;
@@ -138,7 +139,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 24px;
-    padding: 100px 24px 40px;
+    padding: 30px 24px 40px;
   }
   .ellipse {
     display: none;

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Outfit } from "next/font/google";
-import logo3d from "./assets/LOGO 3D.png";
+import logo3d from "./assets/LOGO 3D.svg";
 import ellipse from "./assets/Ellipse 7.png";
 import styles from "./Hero.module.css";
 
@@ -36,11 +36,11 @@ function PinIcon() {
 
 export default function Hero() {
   return (
-    <section id="home" className={`${styles.hero} ${outfit.className}`}>
+    <section id="home" className={`${styles.hero} ${outfit.className} `}>
       <Image src={ellipse} alt="" className={styles.ellipse} aria-hidden="true" />
 
-      <div className={styles.content}>
-        <p className={styles.eyebrow}>CSE PRESENTS</p>
+      <div className="relative z-[1] max-w-[640px] ml-4 lg:ml-20">
+        <p className="text-[#6E9AFF]">CSE PRESENTS</p>
 
         <h1 className={styles.title}>
           <span>
@@ -68,13 +68,14 @@ export default function Hero() {
           </li>
         </ul>
 
-        <a href="#register" className={styles.button}>
+        <a href="/register" className={styles.button}>
           Register now
         </a>
       </div>
 
       <div className={styles.visual}>
-        <Image src={logo3d} alt="HackIN 3D logo" priority className={styles.logo} />
+      
+        <Image src={logo3d} alt="HackIN 3D logo" priority className="w-[clamp(280px,38vw,560px)] h-auto hidden  md:flex" />
       </div>
     </section>
   );

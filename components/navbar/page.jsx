@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import logo from "./assets/Group.png";
+import logo from "./assets/Group.svg";
 import styles from "./Navbar.module.css";
 import { Inter } from "next/font/google";
 
@@ -46,7 +46,7 @@ export default function Navbar() {
         </a>
       </nav>
 
-      <a href="#register" className={`${styles.button} ${styles.buttonDesktop}`}>
+      <a href="/register" className={`${styles.button} ${styles.buttonDesktop}`}>
         Register now
       </a>
 
