@@ -11,7 +11,7 @@
   justify-content: space-between;
   gap: 20px;
   min-height: 100vh;
-  padding: 105.6px 0px 100px 40px; /* top = navbar height */
+  padding: 0px 0px 60px 40px; /* top = navbar height */
   background: var(--bg);
   color: #fff;
 }
@@ -139,7 +139,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 24px;
-    padding: 30px 24px 40px;
+    padding: 0px 24px 40px;
   }
   .ellipse {
     display: none;
