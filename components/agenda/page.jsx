@@ -1,12 +1,13 @@
 "use client";
-import { useState } from "react";
+
+import {useState} from "react";
 import "./style.css";
 
-const days=[
+const days =[
 
   {
-    name: "DAY 1" ,
-    date: "Thu 10 . 12 . 2026" ,
+    name: "DAY 1",
+    date: "Thu 10 . 12 . 2026",
     events: 
     [
       ["5:45 PM - 6:30 PM", "Check-In"],
@@ -19,8 +20,8 @@ const days=[
   },
 
   {
-    name: "DAY 2" ,
-    date: "Fri 11 . 12 . 2026" ,
+    name: "DAY 2",
+    date: "Fri 11 . 12 . 2026",
     events: 
     [
       ["12 AM - 1 AM", "Midnight break + activities"],
@@ -35,8 +36,8 @@ const days=[
   },
 
   {
-    name: "DAY 3" ,
-    date: "Sat 12 . 12 . 2026" ,
+    name: "DAY 3",
+    date: "Sat 12 . 12 . 2026",
     events: 
     [
       ["1 AM - 7 AM", "Hacking continues"],
@@ -52,41 +53,29 @@ const days=[
   },
 ];
 
-// moves the light to the mouse position
-
+// Moves the light to the mouse position
 function followMouse(e){
-  if (!window.matchMedia("(min-width: 1024px)").matches) return;
+  if (!window.matchMedia("(min-width: 768px)").matches) return;
   const box = e.currentTarget.getBoundingClientRect();
-  const scale = box.width/e.currentTarget.offsetWidth ;
-  e.currentTarget.style.setProperty("--x", `${(e.clientX - box.left)/scale}px`);
-  e.currentTarget.style.setProperty("--y", `${(e.clientY - box.top)/scale}px`);
+  const scale = box.width / e.currentTarget.offsetWidth;
+  e.currentTarget.style.setProperty("--x", `${(e.clientX - box.left) / scale}px`);
+  e.currentTarget.style.setProperty("--y", `${(e.clientY - box.top) / scale}px`);
 }
 
-function DayCard({day, isMain}){
+function DayCard({ day, isMain }) {
   return (
     <div className={`agenda-slide ${isMain ? "is-main" : ""}`}>
       <article className="agenda-card" onPointerMove={followMouse}>
         <div className="agenda-inner">
-          <div className="agenda-light"/>
+          <div className="agenda-light" />
           <div className="agenda-content">
-
-            <h3 className="agenda-day">
-              {day.name}
-            </h3>
-
-            <p className="agenda-date">
-              {day.date}
-            </p>
-
+            <h3 className="agenda-day">{day.name}</h3>
+            <p className="agenda-date">{day.date}</p>
             <ul className="agenda-list">
               {day.events.map(([time, label], i) => (
                 <li key={i}>
-                  <span className="agenda-time">
-                    {time}
-                  </span>
-                  <span className="agenda-label">
-                    {label}
-                  </span>
+                  <span className="agenda-time">{time}</span>
+                  <span className="agenda-label">{label}</span>
                 </li>
               ))}
             </ul>
@@ -97,14 +86,15 @@ function DayCard({day, isMain}){
   );
 }
 
-export default function Agenda(){
+export default function Agenda() {
   const [active, setActive] = useState(0); // day shown on small screens
   const [startX, setStartX] = useState(null);
   const [drag, setDrag] = useState(0);
+
   const goTo = (index) => setActive(Math.max(0, Math.min(index, days.length - 1)));
 
   function startDrag(e) {
-    if (window.matchMedia("(min-width: 1024px)").matches) return;
+    if (window.matchMedia("(min-width: 768px)").matches) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     setStartX(e.clientX);
   }
@@ -135,12 +125,8 @@ export default function Agenda(){
 
       <div className="agenda-frame">
         <h2 className="agenda-title">
-          <span className="agenda-events">
-            Event’s 
-          </span>
-          <span className="agenda-accent">
-            Agenda
-          </span>
+          <span className="agenda-events">Event’s </span>
+          <span className="agenda-accent">Agenda</span>
         </h2>
 
         <div
