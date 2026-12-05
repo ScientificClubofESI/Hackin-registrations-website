@@ -47,14 +47,16 @@ body {
 ========================================= */
 
 .registration-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
 
-  padding: clamp(30px, 4.3vw, 62px) 20px 70px;
+  padding: clamp(34px, 5.2vh, 58px) 20px clamp(16px, 2.4vh, 28px);
 
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
 
   position: relative;
   isolation: isolate;
@@ -97,6 +99,7 @@ body {
   height: 380px;
   background: rgba(37, 104, 255, 0.40);
   filter: blur(160px);
+  animation: topGlowDrift 8s ease-in-out infinite;
 }
 
 .bottom-left-blur {
@@ -106,6 +109,7 @@ body {
   height: 340px;
   background: rgba(37, 104, 255, 0.50);
   filter: blur(140px);
+  animation: cornerGlowDrift 10s ease-in-out infinite;
 }
 
 .bottom-right-blur {
@@ -115,6 +119,7 @@ body {
   height: 340px;
   background: rgba(37, 104, 255, 0.50);
   filter: blur(140px);
+  animation: cornerGlowDriftRight 11s ease-in-out infinite;
 }
 
 /* =========================================
@@ -122,13 +127,13 @@ body {
 ========================================= */
 
 .brand-logo {
-  width: clamp(130px, 16vw, 235px);
+  width: clamp(110px, 13vw, 200px);
   height: auto;
 
   object-fit: contain;
   display: block;
 
-  margin-bottom: clamp(25px, 3.1vw, 45px);
+  margin-bottom: clamp(34px, 5.2vh, 58px);
 }
 
 /* =========================================
@@ -139,11 +144,15 @@ body {
 
 .details-card {
   width: min(76vw, 1100px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 
   padding:
-    clamp(32px, 4vw, 58px)
-    clamp(30px, 12.5%, 130px)
-    clamp(28px, 3.2vw, 46px);
+    clamp(20px, 3vh, 42px)
+    clamp(26px, 10%, 110px)
+    clamp(18px, 2.6vh, 36px);
 
   border: clamp(3px, 0.4vw, 5px) solid rgba(23, 56, 132, 0.75);
   border-radius: clamp(16px, 1.9vw, 26px);
@@ -170,6 +179,8 @@ body {
     0 0 0 1px rgba(60, 110, 220, 0.12),
     0 0 40px rgba(24, 66, 155, 0.25),
     0 25px 70px rgba(0, 0, 0, 0.45);
+
+  animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* blue glow inside the bottom of the card */
@@ -204,11 +215,11 @@ body {
 .section-heading {
   display: block;
 
-  width: clamp(205px, 23vw, 330px);
+  width: clamp(180px, 20vw, 290px);
   max-width: 85%;
   height: auto;
 
-  margin: 0 auto clamp(30px, 3.5vw, 50px);
+  margin: 0 auto clamp(16px, 2.6vh, 34px);
 }
 
 /* =========================================
@@ -217,13 +228,19 @@ body {
 
 .details-form {
   width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .fields {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: space-evenly;
 
-  gap: clamp(14px, 1.7vw, 24px);
+  gap: clamp(10px, 1.6vh, 18px);
 }
 
 .field {
@@ -279,15 +296,62 @@ body {
     0 0 12px rgba(83, 231, 244, 0.12);
 }
 
+/* Override browser autofill white/light-blue background */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field textarea:-webkit-autofill,
+.field textarea:-webkit-autofill:hover,
+.field select:-webkit-autofill,
+.field select:-webkit-autofill:hover {
+  -webkit-text-fill-color: #edf3ff;
+  caret-color: #edf3ff;
+  -webkit-box-shadow: 0 0 0 1000px #0f285e inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.field input:-webkit-autofill:focus,
+.field textarea:-webkit-autofill:focus,
+.field select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #edf3ff;
+  caret-color: #edf3ff;
+  -webkit-box-shadow:
+    0 0 0 1000px #153370 inset,
+    0 0 0 1px rgba(92, 232, 242, 0.6),
+    0 0 12px rgba(83, 231, 244, 0.12);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 /* =========================================
    PROGRESS BAR
 ========================================= */
 
+.submit-error {
+  margin-top: clamp(8px, 1.2vh, 14px);
+  color: #f87171;
+  font-size: clamp(11px, 0.9vw, 13px);
+  text-align: center;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(10px, 1.5vh, 18px);
+  margin-bottom: clamp(6px, 0.8vh, 10px);
+  font-size: clamp(10px, 0.85vw, 12px);
+  color: rgba(219, 229, 248, 0.72);
+  letter-spacing: 0.02em;
+}
+
+.progress-percent {
+  color: #5ce8f2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .progress-track {
   width: 100%;
   height: clamp(10px, 1.2vw, 17px);
-
-  margin-top: clamp(25px, 3vw, 40px);
 
   background: #030808;
 
@@ -298,8 +362,9 @@ body {
 }
 
 .progress-fill {
+  position: relative;
+  overflow: hidden;
   height: 100%;
-  min-width: 14%;
 
   border-radius: 30px;
 
@@ -324,7 +389,31 @@ body {
     0 0 4px rgba(110, 240, 255, 0.5),
     inset 0 1px 2px rgba(255, 255, 255, 0.55);
 
-  transition: width 0.3s ease;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-fill.is-complete {
+  box-shadow:
+    0 0 20px rgba(110, 240, 255, 0.8),
+    0 0 8px rgba(110, 240, 255, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.65);
+  animation: progressCompletePulse 2s ease-in-out infinite;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  animation: progressShimmer 2.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* =========================================
@@ -336,7 +425,7 @@ body {
   justify-content: space-between;
   align-items: center;
 
-  margin-top: clamp(25px, 3vw, 40px);
+  margin-top: clamp(14px, 2.2vh, 28px);
 }
 
 .action-button {
@@ -381,6 +470,16 @@ body {
   box-shadow: 0 4px 18px rgba(95, 200, 255, 0.3);
 }
 
+.action-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .action-button svg {
   width: 2.2em;
   height: auto;
@@ -389,6 +488,15 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.action-button-next:hover svg {
+  transform: translateX(3px);
+}
+
+.action-button-back:hover svg {
+  transform: translateX(-3px);
 }
 
 /* =========================================
@@ -397,35 +505,36 @@ body {
 
 @media (max-width: 600px) {
   .registration-page {
-    padding: 35px 15px;
+    padding: 32px 15px 16px;
   }
 
   .brand-logo {
-    width: 170px;
-    margin-bottom: 30px;
+    width: 150px;
+    margin-bottom: 32px;
   }
 
   .details-card {
     width: 100%;
-    padding: 35px 24px;
+    padding: 22px 20px;
+    overflow-y: auto;
   }
 
   .section-heading {
-    width: 240px;
-    margin-bottom: 35px;
+    width: 210px;
+    margin-bottom: 18px;
   }
 
   .field {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .field input {
-    height: 46px;
-    font-size: 16px;
+    height: 40px;
+    font-size: 15px;
   }
 
   .fields {
-    gap: 21px;
+    gap: 12px;
   }
 
   .progress-track {
@@ -444,12 +553,12 @@ body {
 ========================================= */
 
 .section-title {
-  margin: 0 auto clamp(30px, 3.5vw, 50px);
+  margin: 0 auto clamp(16px, 2.6vh, 34px);
   text-align: center;
   color: #ffffff;
   font-family: inherit;
   font-weight: 700;
-  font-size: clamp(26px, 3.3vw, 48px);
+  font-size: clamp(22px, 2.8vw, 42px);
   letter-spacing: 0.02em;
   line-height: 1.1;
   text-transform: uppercase;
@@ -522,7 +631,7 @@ body {
 
 .field textarea {
   width: 100%;
-  min-height: clamp(60px, 6.8vw, 96px);
+  min-height: clamp(50px, 7vh, 80px);
 
   padding: clamp(8px, 1vw, 14px) clamp(10px, 1.3vw, 18px);
 
@@ -587,10 +696,11 @@ body {
 ========================================= */
 
 .success-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
 
-  padding: 40px 20px;
+  padding: 20px;
 
   display: flex;
   align-items: center;
@@ -615,6 +725,7 @@ body {
   border-radius: 50%;
   background: rgba(37, 104, 255, 0.40);
   filter: blur(170px);
+  animation: cornerGlowDrift 10s ease-in-out infinite;
 }
 
 /* softer glow on the top-right */
@@ -627,6 +738,7 @@ body {
   border-radius: 50%;
   background: rgba(37, 104, 255, 0.28);
   filter: blur(170px);
+  animation: cornerGlowDriftRight 11s ease-in-out infinite;
 }
 
 /* logo pinned top-left */
@@ -661,6 +773,8 @@ body {
   box-shadow:
     0 0 40px rgba(24, 66, 155, 0.18),
     0 25px 70px rgba(0, 0, 0, 0.4);
+
+  animation: successCardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .success-inner {
@@ -684,6 +798,7 @@ body {
   font-size: 5.4cqw;
   line-height: 1.1;
   white-space: nowrap;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .success-title .accent {
@@ -699,6 +814,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: checkPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s both;
 }
 
 .success-check svg {
@@ -711,6 +827,12 @@ body {
   stroke-linejoin: round;
 }
 
+.success-check svg path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: checkDraw 0.4s ease-out 0.32s forwards;
+}
+
 /* ---------- text: light, white, two centered lines ---------- */
 
 .success-text {
@@ -721,6 +843,7 @@ body {
   font-weight: 300;
   font-size: 2.6cqw;
   line-height: 1.6;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 /* ---------- progress bar (full) ---------- */
@@ -728,6 +851,10 @@ body {
 .success-card .progress-track {
   height: 2.2cqw;
   margin-top: 4.8cqw;
+}
+
+.success-card .progress-fill {
+  animation: progressComplete 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
 }
 
 /* ---------- Back to home button ---------- */
@@ -755,6 +882,7 @@ body {
   );
 
   box-shadow: none;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 
 /* ---------- phones ---------- */
@@ -842,5 +970,359 @@ body {
   .success-button {
     min-height: 44px;
     font-size: 14px;
+  }
+}
+
+/* =========================================
+   REGISTRATION FORM ANIMATIONS
+========================================= */
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stepSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stepSlideBack {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-animate-next {
+  animation: stepSlideNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.step-animate-back {
+  animation: stepSlideBack 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.step-animate-next > .field,
+.step-animate-back > .field {
+  animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.step-animate-next > .field:nth-child(2),
+.step-animate-back > .field:nth-child(2) {
+  animation-delay: 0.035s;
+}
+
+.step-animate-next > .field:nth-child(3),
+.step-animate-back > .field:nth-child(3) {
+  animation-delay: 0.07s;
+}
+
+.step-animate-next > .field:nth-child(4),
+.step-animate-back > .field:nth-child(4) {
+  animation-delay: 0.105s;
+}
+
+.conditional-fields {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: calc(-1 * clamp(10px, 1.6vh, 18px));
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    margin-top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.36s;
+}
+
+.conditional-fields.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease 0.06s,
+    margin-top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.conditional-fields-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 18px);
+}
+
+@media (max-width: 600px) {
+  .conditional-fields {
+    margin-top: -12px;
+  }
+
+  .conditional-fields.is-open {
+    margin-top: 0;
+  }
+
+  .conditional-fields-inner {
+    gap: 12px;
+  }
+}
+
+@keyframes progressShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+@keyframes successCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes checkDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressComplete {
+  from {
+    width: 14%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes progressCompletePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(110, 240, 255, 0.72),
+      0 0 6px rgba(110, 240, 255, 0.6),
+      inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(110, 240, 255, 0.95),
+      0 0 10px rgba(110, 240, 255, 0.85),
+      inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  }
+}
+
+@keyframes topGlowDrift {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  33% {
+    transform: translateX(-38%) translateY(35px) scale(1.1);
+    opacity: 1;
+  }
+  66% {
+    transform: translateX(-62%) translateY(20px) scale(1.05);
+    opacity: 0.95;
+  }
+}
+
+@keyframes cornerGlowDrift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(12vw, -10vh) scale(1.15);
+  }
+  66% {
+    transform: translate(5vw, -22vh) scale(1.06);
+  }
+}
+
+@keyframes cornerGlowDriftRight {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-12vw, -12vh) scale(1.15);
+  }
+  66% {
+    transform: translate(-5vw, -22vh) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details-card,
+  .step-animate-next,
+  .step-animate-back,
+  .step-animate-next > .field,
+  .step-animate-back > .field,
+  .progress-fill::after,
+  .progress-fill.is-complete,
+  .top-blur,
+  .bottom-left-blur,
+  .bottom-right-blur,
+  .success-blur-left,
+  .success-blur-right,
+  .success-card,
+  .success-check,
+  .success-check svg path,
+  .success-title h1,
+  .success-text,
+  .success-card .progress-fill,
+  .success-button,
+  .waiting-overlay,
+  .waiting-card,
+  .waiting-spinner {
+    animation: none;
+  }
+
+  .success-check svg path {
+    stroke-dashoffset: 0;
+  }
+
+  .conditional-fields,
+  .conditional-fields.is-open,
+  .progress-fill,
+  .action-button,
+  .action-button svg {
+    transition: none;
+  }
+}
+
+/* =========================================
+   WAITING POPUP (WHILE SUBMITTING)
+========================================= */
+
+.waiting-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(1, 8, 26, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease both;
+}
+
+.waiting-card {
+  width: min(90vw, 420px);
+  padding: clamp(28px, 4vw, 42px) clamp(24px, 4vw, 36px);
+  border: 2px solid rgba(92, 232, 242, 0.35);
+  border-radius: clamp(16px, 2vw, 24px);
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse 100% 60% at 50% 115%,
+      rgba(40, 95, 215, 0.42) 0%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, #020d2b 0%, #04153f 55%, #0b2468 100%);
+  box-shadow:
+    0 0 36px rgba(92, 232, 242, 0.18),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: successCardEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.waiting-spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 3px solid rgba(92, 232, 242, 0.2);
+  border-top-color: #5ce8f2;
+  box-shadow: 0 0 18px rgba(92, 232, 242, 0.35);
+  animation: spin 0.85s linear infinite;
+}
+
+.waiting-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.waiting-title .accent {
+  color: #5ce8f2;
+}
+
+.waiting-text {
+  margin: 10px 0 0;
+  color: rgba(219, 229, 248, 0.82);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

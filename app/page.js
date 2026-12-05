@@ -1,11 +1,16 @@
 
 import RegistrationForm from "@/components/registration-form/page";
+import SuccessPopup from "@/components/success-popup/page";
+import Footer from "@/components/footer/page";
+import Agenda from "@/components/agenda/page";
 import Navbar from "@/components/navbar/page";
 import Hero from "@/components/hero/page";
 export default function Home() {
-  return <div>
-    <Navbar></Navbar>
-    <Hero></Hero>
-  </div>
+  return <>
+    <Navbar/>
+    <Hero/>
+    <Agenda/>
+    <Footer/>
+  </>
   ;
 }

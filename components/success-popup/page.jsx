@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function SuccessPopup() {
   return (
     <main className="success-page">
@@ -31,9 +33,9 @@ export default function SuccessPopup() {
             <div className="progress-fill" style={{ width: "100%" }} />
           </div>
 
-          <a href="/" className="action-button success-button">
+          <Link href="/" className="action-button success-button">
             Back to home
-          </a>
+          </Link>
         </div>
       </section>
     </main>
