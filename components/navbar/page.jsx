@@ -1,3 +1,66 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import logo from "./assets/Group.png";
+import styles from "./Navbar.module.css";
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], weight: ["400", "700"] });
+
+const links = [
+  { label: "Home", href: "#home" },
+  { label: "Agenda", href: "#agenda" },
+  { label: "Contact Us", href: "#contact" },
+];
+
 export default function Navbar() {
-  return null;
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className={styles.navbar}>
+      <a href="#home" className={styles.logo} aria-label="HackIN home">
+        <Image src={logo} alt="HackIN" priority />
+      </a>
+
+      <nav
+        id="nav-menu"
+        className={`${styles.menu} ${open ? styles.open : ""}`}
+        aria-label="Main navigation"
+      >
+        <ul className={styles.links}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="#register"
+          className={`${styles.button} ${styles.buttonMobile}`}
+          onClick={() => setOpen(false)}
+        >
+          Register now
+        </a>
+      </nav>
+
+      <a href="#register" className={`${styles.button} ${styles.buttonDesktop}`}>
+        Register now
+      </a>
+
+      <button
+        className={styles.burger}
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Toggle menu"
+        aria-expanded={open}
+        aria-controls="nav-menu"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+    </header>
+  );
 }
