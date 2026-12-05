@@ -1,0 +1,159 @@
+.hero {
+  --bg: #02153b;
+  --primary: #1ad0d4;
+  --accent: #2bfaff; /* bright cyan of BUILD / MEET */
+  --icon: #2f6bff;
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 105.6px 0px 100px 40px; /* top = navbar height */
+  background: var(--bg);
+  color: #fff;
+}
+
+/* Blurred blob on the left edge */
+.ellipse {
+  position: absolute;
+  left: -90px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 140px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 640px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--icon);
+}
+
+.title {
+  margin: 0 0 28px;
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.title > span {
+  display: block;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.description {
+  margin: 0 0 32px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #e6ebf5;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.info li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.info svg {
+  color: var(--icon);
+  flex-shrink: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 209px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--bg);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(26, 208, 212, 0.4);
+}
+
+.visual {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  width: clamp(280px, 38vw, 560px);
+  height: auto;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 140.6px 40px 40px;
+  }
+  .title {
+    font-size: 48px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 30px 24px 40px;
+  }
+  .ellipse {
+    display: none;
+  }
+  .title {
+    font-size: 34px;
+  }
+  .description {
+    font-size: 15px;
+  }
+  .button {
+    width: 100%;
+  }
+  .logo {
+    width: min(70vw, 320px);
+  }
+}

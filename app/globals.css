@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+/*
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +23,824 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}*/
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  /* same base as the page so overscroll never shows a different colour */
+  background: #01030d;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f5f7ff;
+}
+
+/* =========================================
+   PAGE BACKGROUND — Figma: #02153B fading to near-black at the bottom
+========================================= */
+
+.registration-page {
+  min-height: 100vh;
+  width: 100%;
+
+  padding: clamp(30px, 4.3vw, 62px) 20px 70px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    #010a1f 0%,
+    #010a1f 30%,
+    #010616 70%,
+    #01030d 100%
+  );
+}
+
+/* =========================================
+   BACKGROUND BLUR LAYERS (behind everything)
+========================================= */
+
+.background-effects {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.top-blur,
+.bottom-left-blur,
+.bottom-right-blur {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* soft glow at the top behind the logo */
+.top-blur {
+  top: -220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 380px;
+  background: rgba(37, 104, 255, 0.40);
+  filter: blur(160px);
+}
+
+.bottom-left-blur {
+  bottom: -120px;
+  left: -120px;
+  width: 340px;
+  height: 340px;
+  background: rgba(37, 104, 255, 0.50);
+  filter: blur(140px);
+}
+
+.bottom-right-blur {
+  bottom: -120px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  background: rgba(37, 104, 255, 0.50);
+  filter: blur(140px);
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.brand-logo {
+  width: clamp(130px, 16vw, 235px);
+  height: auto;
+
+  object-fit: contain;
+  display: block;
+
+  margin-bottom: clamp(25px, 3.1vw, 45px);
+}
+
+/* =========================================
+   MAIN CARD
+   dark navy on top -> bright blue at the bottom,
+   thick blue ring around the card like Figma
+========================================= */
+
+.details-card {
+  width: min(76vw, 1100px);
+
+  padding:
+    clamp(32px, 4vw, 58px)
+    clamp(30px, 12.5%, 130px)
+    clamp(28px, 3.2vw, 46px);
+
+  border: clamp(3px, 0.4vw, 5px) solid rgba(23, 56, 132, 0.75);
+  border-radius: clamp(16px, 1.9vw, 26px);
+
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse 100% 55% at 50% 110%,
+      rgba(40, 95, 215, 0.55) 0%,
+      rgba(28, 70, 165, 0.30) 50%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      #020e2b 0%,
+      #051a47 40%,
+      #0f2d73 75%,
+      #17378a 100%
+    );
+
+  box-shadow:
+    0 0 0 1px rgba(60, 110, 220, 0.12),
+    0 0 40px rgba(24, 66, 155, 0.25),
+    0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* blue glow inside the bottom of the card */
+.details-card::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  left: 5%;
+  bottom: -6%;
+
+  width: 90%;
+  height: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(45, 100, 220, 0.35) 0%,
+    rgba(31, 76, 177, 0.18) 45%,
+    transparent 75%
+  );
+
+  filter: blur(60px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+  display: block;
+
+  width: clamp(205px, 23vw, 330px);
+  max-width: 85%;
+  height: auto;
+
+  margin: 0 auto clamp(30px, 3.5vw, 50px);
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.details-form {
+  width: 100%;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+
+  gap: clamp(14px, 1.7vw, 24px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: clamp(6px, 0.7vw, 10px);
+
+  color: #2f66f0 !important;
+
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 400;
+}
+
+.field b {
+  color: #ef4444 !important;
+  font-weight: 400;
+}
+
+/* =========================================
+   INPUTS — darker, flat, translucent like Figma
+========================================= */
+
+.field input {
+  width: 100%;
+  height: clamp(34px, 2.9vw, 40px);
+
+  padding: 0 clamp(10px, 1.3vw, 18px);
+
+  border: none;
+  border-radius: 2px;
+  outline: none;
+
+  color: #edf3ff;
+  background: rgba(70, 100, 170, 0.16);
+
+  font-family: inherit;
+  font-size: clamp(12px, 0.85vw, 12px);
+
+  transition: all 0.25s ease;
+}
+
+.field input::placeholder {
+  color: #dbe5f8;
+  opacity: 0.9;
+}
+
+.field input:focus {
+  background: rgba(90, 130, 200, 0.22);
+
+  box-shadow:
+    0 0 0 1px rgba(92, 232, 242, 0.6),
+    0 0 12px rgba(83, 231, 244, 0.12);
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.progress-track {
+  width: 100%;
+  height: clamp(10px, 1.2vw, 17px);
+
+  margin-top: clamp(25px, 3vw, 40px);
+
+  background: #030808;
+
+  border-radius: 30px;
+  overflow: visible; /* lets the glow show around the fill */
+
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.progress-fill {
+  height: 100%;
+  min-width: 14%;
+
+  border-radius: 30px;
+
+  /* glossy diagonal shine on top of the cyan -> steel-blue gradient */
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.12) 35%,
+      rgba(255, 255, 255, 0) 55%
+    ),
+    linear-gradient(
+      100deg,
+      #7bf6ff 0%,
+      #5fe9f5 40%,
+      #4aa9c9 72%,
+      #2d6389 100%
+    );
+
+  box-shadow:
+    0 0 14px rgba(110, 240, 255, 0.55),
+    0 0 4px rgba(110, 240, 255, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
+
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   BUTTONS — blue (left) to cyan (right)
+========================================= */
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: clamp(25px, 3vw, 40px);
+}
+
+.action-button {
+  width: clamp(100px, 12vw, 155px);
+  height: clamp(34px, 3.1vw, 42px);
+
+  border: none;
+  border-radius: clamp(9px, 1vw, 14px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(8px, 1vw, 14px);
+
+  color: #06194a;
+
+  /* blue bottom-left -> bright cyan top-right */
+  background: linear-gradient(
+    105deg,
+    #3763fa 0%,
+    #4f9df5 45%,
+    #76f0f8 100%
+  );
+
+  font-family: inherit;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 16px rgba(95, 200, 255, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(95, 200, 255, 0.3);
+}
+
+.action-button svg {
+  width: 2.2em;
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* =========================================
+   RESPONSIVE — SMALL SCREENS
+========================================= */
+
+@media (max-width: 600px) {
+  .registration-page {
+    padding: 35px 15px;
+  }
+
+  .brand-logo {
+    width: 170px;
+    margin-bottom: 30px;
+  }
+
+  .details-card {
+    width: 100%;
+    padding: 35px 24px;
+  }
+
+  .section-heading {
+    width: 240px;
+    margin-bottom: 35px;
+  }
+
+  .field {
+    font-size: 14px;
+  }
+
+  .field input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .fields {
+    gap: 21px;
+  }
+
+  .progress-track {
+    height: 13px;
+  }
+
+  .action-button {
+    width: 46%;
+    height: 46px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   STEP 2 — EDUCATION (dropdowns + text heading)
+========================================= */
+
+.section-title {
+  margin: 0 auto clamp(30px, 3.5vw, 50px);
+  text-align: center;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(26px, 3.3vw, 48px);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.field select {
+  width: 100%;
+  height: clamp(34px, 2.9vw, 40px);
+
+  padding: 0 clamp(30px, 3vw, 44px) 0 clamp(10px, 1.3vw, 18px);
+
+  border: none;
+  border-radius: 2px;
+  outline: none;
+
+  color: #edf3ff;
+  background-color: rgba(70, 100, 170, 0.16);
+
+  /* custom chevron on the right */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23dbe5f8' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right clamp(10px, 1.3vw, 18px) center;
+  background-size: clamp(8px, 0.9vw, 12px);
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  font-family: inherit;
+  font-size: clamp(12px, 0.85vw, 12px);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* placeholder look while nothing is chosen */
+.field select:required:invalid {
+  color: #dbe5f8;
+  opacity: 0.9;
+}
+
+.field select:focus {
+  background-color: rgba(90, 130, 200, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(92, 232, 242, 0.6),
+    0 0 12px rgba(83, 231, 244, 0.12);
+}
+
+/* dropdown choices: small, same size as the field text */
+.field select option {
+  background: #0a1d4d;
+  color: #edf3ff;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .field select {
+    height: 46px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   STEP 3 — SKILLS & PARTICIPATION
+========================================= */
+
+/* cyan part of the heading */
+.section-title .accent {
+  color: #5ce8f2;
+}
+
+.field textarea {
+  width: 100%;
+  min-height: clamp(60px, 6.8vw, 96px);
+
+  padding: clamp(8px, 1vw, 14px) clamp(10px, 1.3vw, 18px);
+
+  border: none;
+  border-radius: 2px;
+  outline: none;
+
+  color: #edf3ff;
+  background: rgba(70, 100, 170, 0.16);
+
+  font-family: inherit;
+  font-size: clamp(12px, 0.85vw, 12px);
+  line-height: 1.5;
+
+  resize: vertical;
+  transition: all 0.25s ease;
+}
+
+.field textarea::placeholder {
+  color: #dbe5f8;
+  opacity: 0.9;
+}
+
+.field textarea:focus {
+  background: rgba(90, 130, 200, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(92, 232, 242, 0.6),
+    0 0 12px rgba(83, 231, 244, 0.12);
+}
+
+@media (max-width: 600px) {
+  .field textarea {
+    min-height: 100px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   STEP 4 — TEAMS & SUGGESTION
+========================================= */
+
+/* small hint line under a label */
+.field-hint {
+  display: block;
+  margin-top: -3px;
+  color: #2f66f0;
+  font-size: clamp(10px, 0.7vw, 11px);
+  font-weight: 400;
+}
+
+/* greyed out when "No" is chosen */
+.field input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SUCCESS PAGE — Registration Complete
+   Everything inside the card is sized in "cqw"
+   (1% of the card width), so it keeps the exact
+   Figma proportions at any screen size.
+========================================= */
+
+.success-page {
+  min-height: 100vh;
+  width: 100%;
+
+  padding: 40px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+
+  background: linear-gradient(160deg, #010b26 0%, #020f30 50%, #010a22 100%);
+}
+
+/* big blue glow on the bottom-left */
+.success-blur-left {
+  position: absolute;
+  bottom: -25%;
+  left: -15%;
+  width: 55%;
+  height: 75%;
+  border-radius: 50%;
+  background: rgba(37, 104, 255, 0.40);
+  filter: blur(170px);
+}
+
+/* softer glow on the top-right */
+.success-blur-right {
+  position: absolute;
+  top: -25%;
+  right: -12%;
+  width: 45%;
+  height: 60%;
+  border-radius: 50%;
+  background: rgba(37, 104, 255, 0.28);
+  filter: blur(170px);
+}
+
+/* logo pinned top-left */
+.success-logo {
+  position: absolute;
+  top: clamp(24px, 4.5vw, 62px);
+  left: clamp(20px, 6.2vw, 90px);
+  width: clamp(85px, 9.5vw, 135px);
+  height: auto;
+  display: block;
+}
+
+.success-card {
+  width: min(68vw, 780px);
+
+  container-type: inline-size;
+
+  border: 2px solid rgba(40, 82, 170, 0.5);
+  border-radius: clamp(14px, 2.2vw, 26px);
+
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse 100% 60% at 50% 115%,
+      rgba(40, 95, 215, 0.38) 0%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, #020d2b 0%, #04153f 55%, #0b2468 100%);
+
+  box-shadow:
+    0 0 40px rgba(24, 66, 155, 0.18),
+    0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+.success-inner {
+  padding: 10.5cqw 11cqw 7cqw;
+}
+
+/* ---------- title ---------- */
+
+.success-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+}
+
+.success-title h1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 5.4cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.success-title .accent {
+  color: #5ce8f2;
+}
+
+.success-check {
+  flex: none;
+  width: 8cqw;
+  height: 8cqw;
+  border-radius: 50%;
+  background: #5ce8f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-check svg {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: #04153f;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- text: light, white, two centered lines ---------- */
+
+.success-text {
+  margin: 6.4cqw auto 0;
+  text-align: center;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 300;
+  font-size: 2.6cqw;
+  line-height: 1.6;
+}
+
+/* ---------- progress bar (full) ---------- */
+
+.success-card .progress-track {
+  height: 2.2cqw;
+  margin-top: 4.8cqw;
+}
+
+/* ---------- Back to home button ---------- */
+
+.success-button {
+  width: 35cqw;
+  height: 5.4cqw;
+  margin: 5.4cqw auto 0;
+
+  border-radius: 1.1cqw;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 2.6cqw;
+  text-decoration: none;
+
+  /* mostly blue, turning cyan at the right edge */
+  background: linear-gradient(
+    90deg,
+    #3566f8 0%,
+    #3f7bf6 50%,
+    #5fb8f7 82%,
+    #6cf0f9 100%
+  );
+
+  box-shadow: none;
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 600px) {
+  .success-page {
+    flex-direction: column;
+    padding-top: 110px;
+  }
+
+  .success-card {
+    width: 100%;
+  }
+
+  .success-inner {
+    padding: 11cqw 7cqw 9cqw;
+  }
+
+  .success-title {
+    flex-wrap: wrap;
+    gap: 3cqw;
+  }
+
+  .success-title h1 {
+    font-size: 6.4cqw;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .success-check {
+    width: 11cqw;
+    height: 11cqw;
+  }
+
+  .success-br {
+    display: none;
+  }
+
+  .success-text {
+    font-size: 4cqw;
+    margin-top: 7cqw;
+  }
+
+  .success-card .progress-track {
+    height: 3.4cqw;
+    margin-top: 7cqw;
+  }
+
+  .success-button {
+    width: 52cqw;
+    height: 11cqw;
+    min-height: 48px;
+    border-radius: 2.4cqw;
+    font-size: 15px;
+    margin-top: 7cqw;
+  }
+}
+
+/* =========================================
+   TABLETS & PHONE LANDSCAPE
+   (601px–1024px wide: iPad, phones rotated)
+======================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .field {
+    font-size: 14px;
+  }
+
+  .field input,
+  .field select {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .field textarea {
+    min-height: 100px;
+    font-size: 16px;
+  }
+
+  .action-button {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .success-button {
+    min-height: 44px;
+    font-size: 14px;
+  }
 }

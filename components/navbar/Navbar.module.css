@@ -1,0 +1,153 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105.6px;
+  padding: 30px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(2, 18, 49, 0.5); /* #021231 at 50% */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 46px;
+  width: auto;
+}
+
+/* Links */
+.menu {
+  display: flex;
+  align-items: center;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.links a:hover {
+  opacity: 0.7;
+}
+
+/* Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 209px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #22e5ff 0%, #0a4fff 100%);
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(10, 79, 255, 0.45);
+}
+
+.buttonMobile {
+  display: none;
+}
+
+/* Hamburger (hidden on desktop) */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.burger span {
+  width: 26px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 30px 40px;
+  }
+  .links {
+    gap: 32px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 20px 24px;
+    height: 80px;
+  }
+
+  .logo img {
+    height: 36px;
+  }
+
+  .buttonDesktop {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    background: rgba(2, 18, 49, 0.95);
+    backdrop-filter: blur(12px);
+    display: none;
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .buttonMobile {
+    display: inline-flex;
+  }
+}
