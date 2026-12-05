@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Outfit } from "next/font/google";
-import logo3d from "./assets/LOGO 3D.svg";
+
 import ellipse from "./assets/Ellipse 7.png";
 import styles from "./Hero.module.css";
 
@@ -75,7 +75,7 @@ export default function Hero() {
 
       <div className={styles.visual}>
       
-        <Image src={logo3d} alt="HackIN 3D logo" priority className="w-[clamp(280px,38vw,560px)] h-auto hidden  md:flex" />
+        <Image src={"/LOGO 3D.svg"} width={280}  height={280}alt="HackIN 3D logo" priority className="w-[clamp(280px,38vw,560px)] h-auto hidden  md:flex" />
       </div>
     </section>
   );
