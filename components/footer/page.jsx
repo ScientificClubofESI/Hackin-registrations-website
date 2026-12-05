@@ -33,7 +33,10 @@ const text = "text-[15px] leading-4 text-white";
 
 export default function Footer() {
   return (
-    <footer className="w-full min-h-[388.6px] bg-[#021231] px-5 py-[30px] font-[family-name:var(--font-satoshi)] md:px-10 md:py-[35px] lg:px-20 lg:py-10">
+    <footer
+      id="contact"
+      className="w-full min-h-[388.6px] bg-[#021231] px-5 py-[30px] font-[family-name:var(--font-satoshi)] md:px-10 md:py-[35px] lg:px-20 lg:py-10"
+    >
    
       <div className="grid grid-cols-1 gap-[30px] md:grid-cols-2 md:gap-x-[26px] md:gap-y-[35px] lg:grid-cols-[2fr_1.1fr_1fr_1.1fr] lg:gap-[26px]">
      
