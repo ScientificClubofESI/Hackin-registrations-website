@@ -58,9 +58,14 @@ export default function RegistrationForm() {
     form.studyYear,
     form.resident,
     form.role,
-    ...(isParticipantRole ? [form.level, form.skills] : []),
-    form.teamUp,
-    ...(form.teamUp === "yes" ? [form.teammates] : []),
+    ...(isParticipantRole
+      ? [
+          form.level,
+          form.skills,
+          form.teamUp,
+          ...(form.teamUp === "yes" ? [form.teammates] : []),
+        ]
+      : []),
   ];
 
   const filledRequiredCount = requiredFields.filter(
@@ -76,7 +81,7 @@ export default function RegistrationForm() {
       ...prev,
       [name]: value,
       ...(name === "role" && value === "Organizer only"
-        ? { level: "", skills: "" }
+        ? { level: "", skills: "", teamUp: "", teammates: "" }
         : {}),
       ...(name === "teamUp" && value === "no" ? { teammates: "" } : {}),
     }));
@@ -371,45 +376,49 @@ export default function RegistrationForm() {
             {/* ---------- STEP 4: TEAMS & SUGGESTION ---------- */}
             {step === 4 && (
               <>
-                <label className="field">
-                  <span>
-                    Is there someone you&apos;d particularly like to be teamed
-                    up with? <b>*</b>
-                  </span>
-                  <select
-                    name="teamUp"
-                    value={form.teamUp}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="" disabled>
-                      Click to choose your answer...
-                    </option>
-                    {TEAM_ANSWERS.map((a) => (
-                      <option key={a.value} value={a.value}>
-                        {a.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                {isParticipantRole && (
+                  <>
+                    <label className="field">
+                      <span>
+                        Is there someone you&apos;d particularly like to be
+                        teamed up with? <b>*</b>
+                      </span>
+                      <select
+                        name="teamUp"
+                        value={form.teamUp}
+                        onChange={handleChange}
+                        required
+                      >
+                        <option value="" disabled>
+                          Click to choose your answer...
+                        </option>
+                        {TEAM_ANSWERS.map((a) => (
+                          <option key={a.value} value={a.value}>
+                            {a.label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
 
-                <label className="field">
-                  <span>
-                    Give your teammate(s) full name(s)? <b>*</b>
-                  </span>
-                  <small className="field-hint">
-                    (Your teammates should fill the hackin registration form
-                    too)
-                  </small>
-                  <input
-                    name="teammates"
-                    placeholder="Teammates full names..."
-                    value={form.teammates}
-                    onChange={handleChange}
-                    required={form.teamUp === "yes"}
-                    disabled={form.teamUp === "no"}
-                  />
-                </label>
+                    <label className="field">
+                      <span>
+                        Give your teammate(s) full name(s)? <b>*</b>
+                      </span>
+                      <small className="field-hint">
+                        (Your teammates should fill the hackin registration form
+                        too)
+                      </small>
+                      <input
+                        name="teammates"
+                        placeholder="Teammates full names..."
+                        value={form.teammates}
+                        onChange={handleChange}
+                        required={form.teamUp === "yes"}
+                        disabled={form.teamUp === "no"}
+                      />
+                    </label>
+                  </>
+                )}
 
                 <label className="field">
                   <span>Anything to add?</span>

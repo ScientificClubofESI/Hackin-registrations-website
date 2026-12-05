@@ -37,8 +37,11 @@ export async function submitRegistration(formData) {
   const isOrganizer = ORGANIZER_ROLES.has(role) ? "yes" : "no";
   const level = isParticipant === "yes" ? clean(formData?.level) : "";
   const skills = isParticipant === "yes" ? clean(formData?.skills) : "";
-  const teamUp = clean(formData?.teamUp);
-  const teammates = teamUp === "yes" ? clean(formData?.teammates) : "";
+  const teamUp = isParticipant === "yes" ? clean(formData?.teamUp) : "";
+  const teammates =
+    isParticipant === "yes" && teamUp === "yes"
+      ? clean(formData?.teammates)
+      : "";
   const extra = clean(formData?.extra);
 
   if (
@@ -50,9 +53,8 @@ export async function submitRegistration(formData) {
     !studyYear ||
     !resident ||
     !role ||
-    !teamUp ||
-    (isParticipant === "yes" && (!level || !skills)) ||
-    (teamUp === "yes" && !teammates)
+    (isParticipant === "yes" &&
+      (!level || !skills || !teamUp || (teamUp === "yes" && !teammates)))
   ) {
     return {
       ok: false,
