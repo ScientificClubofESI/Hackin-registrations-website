@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import NavbarLogo from "./NavbarLogo";
 import styles from "./Navbar.module.css";
 import { Inter } from "next/font/google";
+import { REGISTRATIONS_CLOSED } from "@/lib/registration-status";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "700"] });
 
@@ -44,18 +45,36 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <a
-          href="#register"
-          className={`${styles.button} ${styles.buttonMobile}`}
-          onClick={() => setOpen(false)}
-        >
-          Register now
-        </a>
+        {REGISTRATIONS_CLOSED ? (
+          <span
+            className={`${styles.button} ${styles.buttonClosed} ${styles.buttonMobile}`}
+            aria-disabled="true"
+          >
+            Registrations Closed
+          </span>
+        ) : (
+          <a
+            href="/register"
+            className={`${styles.button} ${styles.buttonMobile}`}
+            onClick={() => setOpen(false)}
+          >
+            Register now
+          </a>
+        )}
       </nav>
 
-      <a href="/register" className={`${styles.button} ${styles.buttonDesktop}`}>
-        Register now
-      </a>
+      {REGISTRATIONS_CLOSED ? (
+        <span
+          className={`${styles.button} ${styles.buttonClosed} ${styles.buttonDesktop}`}
+          aria-disabled="true"
+        >
+          Registrations Closed
+        </span>
+      ) : (
+        <a href="/register" className={`${styles.button} ${styles.buttonDesktop}`}>
+          Register now
+        </a>
+      )}
 
       <button
         className={styles.burger}

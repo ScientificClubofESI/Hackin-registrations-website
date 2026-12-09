@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { REGISTRATIONS_CLOSED } from "@/lib/registration-status";
 import {
   FaArrowRight,
   FaFacebook,
@@ -17,7 +18,7 @@ const DETAILS = [
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Agenda", href: "/#agenda" },
-  { label: "Register", href: "/register" },
+  ...(!REGISTRATIONS_CLOSED ? [{ label: "Register", href: "/register" }] : []),
 ];
 
 const SOCIALS = [
@@ -85,16 +86,34 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h3 className={`${heading} mb-5`}>Join Now</h3>
-          <p className={text}>Ready to participate?</p>
-          <p className={`${text} mb-4 mt-8`}>Join now!</p>
-          <Link
-            href="/register"
-            className="inline-flex h-10 w-[176px] max-w-full items-center justify-center gap-[5px] whitespace-nowrap rounded-[15px] bg-[linear-gradient(94.78deg,#1FFAFE_0.23%,#22B1FF_23.26%,#0C56F6_96.57%)] px-[25px] py-2 text-white"
-          >
-            Register Now
-            <FaArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
+          {REGISTRATIONS_CLOSED ? (
+            <>
+              <h3 className={`${heading} mb-5`}>Registrations</h3>
+              <p className={text}>Thank you for your interest!</p>
+              <p className={`${text} mb-4 mt-8`}>
+                Registrations are now closed.
+              </p>
+              <span
+                aria-disabled="true"
+                className="inline-flex h-10 w-[210px] max-w-full cursor-not-allowed items-center justify-center whitespace-nowrap rounded-[15px] border border-white/20 bg-white/10 px-[25px] py-2 text-white/60"
+              >
+                Registrations Closed
+              </span>
+            </>
+          ) : (
+            <>
+              <h3 className={`${heading} mb-5`}>Join Now</h3>
+              <p className={text}>Ready to participate?</p>
+              <p className={`${text} mb-4 mt-8`}>Join now!</p>
+              <Link
+                href="/register"
+                className="inline-flex h-10 w-[176px] max-w-full items-center justify-center gap-[5px] whitespace-nowrap rounded-[15px] bg-[linear-gradient(94.78deg,#1FFAFE_0.23%,#22B1FF_23.26%,#0C56F6_96.57%)] px-[25px] py-2 text-white"
+              >
+                Register Now
+                <FaArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </>
+          )}
         </div>
       </div>
 

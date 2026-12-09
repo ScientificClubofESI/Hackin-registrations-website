@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Outfit } from "next/font/google";
 
+import { REGISTRATIONS_CLOSED } from "@/lib/registration-status";
 import ellipse from "./assets/Ellipse 7.png";
 import HeroLogo3D from "./HeroLogo3D";
 import styles from "./Hero.module.css";
@@ -68,9 +69,18 @@ export default function Hero() {
           </li>
         </ul>
 
-        <a href="/register" className={styles.button}>
-          Register now
-        </a>
+        {REGISTRATIONS_CLOSED ? (
+          <span
+            className={`${styles.button} ${styles.buttonClosed}`}
+            aria-disabled="true"
+          >
+            Registrations Closed
+          </span>
+        ) : (
+          <a href="/register" className={styles.button}>
+            Register now
+          </a>
+        )}
       </div>
 
       <div className={styles.visual}>

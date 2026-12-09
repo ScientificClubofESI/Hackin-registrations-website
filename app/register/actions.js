@@ -2,6 +2,7 @@
 
 import { getMongoClient } from "@/lib/mongodb";
 import { appendRegistrationToSheets } from "@/lib/google-sheets";
+import { REGISTRATIONS_CLOSED } from "@/lib/registration-status";
 
 const PARTICIPANT_ROLES = new Set([
   "Participant only",
@@ -24,6 +25,13 @@ function escapeRegex(value) {
  * Validates and persists a registration submission to MongoDB and Google Sheets.
  */
 export async function submitRegistration(formData) {
+  if (REGISTRATIONS_CLOSED) {
+    return {
+      ok: false,
+      error: "Registrations are currently closed.",
+    };
+  }
+
   const firstName = clean(formData?.firstName);
   const lastName = clean(formData?.lastName);
   const email = clean(formData?.email).toLowerCase();
